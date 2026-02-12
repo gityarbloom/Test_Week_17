@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+
+  mongodb:
+    image: mongo:latest
+    container_name: test-17-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: mongo-database
+      MONGO_INITDB_ROOT_PASSWORD: mongo-password
+      MONGO_DATABASE_NAME: orders-and-costumers-stor
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mongosh", "--username", "mongo-database", "--password", "mongo-users-stor-password", "--eval", "db.adminCommand('ping')"]
+
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mongodb_data:
